@@ -2179,3 +2179,45 @@ img { max-width: 100%; }
     .project-link { min-width: 0; width: 100%; }
     .project-links { flex-direction: column; align-items: stretch; }
 }
+
+
+/* ===== 2026 scale / mobile stability / performance ===== */
+/* Desktop ~90% visual scale: rem base 45%->40.5%, laptop range 48%->43.2%.
+   Mobile keeps its 42% base so text stays readable. */
+@media (min-width: 769px) { html { font-size: 40.5%; } }
+@media (min-width: 993px) and (max-width: 1440px) { html { font-size: 43.2%; } }
+/* Reserve image space to stop layout shift while loading */
+.project-image { aspect-ratio: 16 / 10; }
+.contact-image { aspect-ratio: 4 / 3; object-fit: cover; }
+.skill-tag-icon { aspect-ratio: 1; }
+html, body { max-width: 100%; }
+body { overscroll-behavior-y: none; }
+.page-progress { transition: none; transform-origin: left; }
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    /* Stop the page feeling like it zooms by itself: no replaying rise-in,
+       no AOS zoom-in scaling, no orbiting/floating motion on touch. */
+    body.loaded .section.active .home-text>*,
+    body.loaded .section.active .home-image-container,
+    body.loaded .section.active .section-header,
+    body.loaded .section.active .stats-grid,
+    body.loaded .section.active .about-text,
+    body.loaded .section.active .skills-category,
+    body.loaded .section.active .project-card,
+    body.loaded .section.active .service-card,
+    body.loaded .section.active .contact-content,
+    .section.section-enter>* { animation: none !important; }
+    [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .site-orb { animation: none; filter: none; opacity: 0.14; }
+    .section-bg-element { filter: none; }
+    .glass-card, .contact-content, .top-nav, .exp-modal { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .top-nav { background: rgba(11, 22, 34, 0.94); }
+    .skill-orbit, .skill-badge, .skill-badge i, .skill-badge img { animation-play-state: paused !important; }
+    .image-backdrop { filter: none; }
+    .project-card:hover, .skills-category:hover, .stat-card:hover,
+    .skill-tag:hover, .timeline-content:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+    [data-aos] { opacity: 1 !important; transform: none !important; }
+}

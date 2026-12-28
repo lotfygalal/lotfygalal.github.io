@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
         VanillaTilt.init(document.querySelectorAll('.glass-card, .project-card'), {
-            max: 8, speed: 350, glare: true, 'max-glare': 0.12, scale: 1.01
+            max: 8, speed: 350, glare: false, scale: 1.01
         });
     }
 
@@ -48,11 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Deterministic scroll-spy: exactly one active section = last section
     // whose top has passed the header line (or the last at page bottom).
+    let sectionOffsets = [];
+    function cacheSectionOffsets() {
+        sectionOffsets = sections.map((sec) => sec.offsetTop);
+    }
     function updateScrollSpy() {
         if (!sections.length) return;
+        if (!sectionOffsets.length) cacheSectionOffsets();
         const line = window.scrollY + HEADER_OFFSET + 8;
         let current = sections[0];
-        sections.forEach((sec) => { if (sec.offsetTop <= line) current = sec; });
+        sections.forEach((sec, i) => { if (sectionOffsets[i] <= line) current = sec; });
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
             current = sections[sections.length - 1];
         }
@@ -120,17 +125,29 @@ document.addEventListener('DOMContentLoaded', () => {
         else scrollToSection('home', false);
     });
 
+    let scrollTicking = false;
     window.addEventListener('scroll', () => {
-        updatePageProgress();
-        if (navBar) navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
-        updateScrollSpy();
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+            scrollTicking = false;
+            updatePageProgress();
+            if (navBar) navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
+            updateScrollSpy();
+        });
     }, { passive: true });
-    window.addEventListener('resize', updateScrollSpy);
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => { cacheSectionOffsets(); updateScrollSpy(); }, 150);
+    }, { passive: true });
+    window.addEventListener('load', cacheSectionOffsets);
 
     if (typewriter) {
         const titles = ['QA Testing Engineer', 'Automation Testing Engineer', 'Web, Mobile, and API Specialist'];
         let titleIndex = 0, charIndex = 0, isDeleting = false;
         (function type() {
+            if (document.hidden) { setTimeout(type, 600); return; }
             const currentTitle = titles[titleIndex];
             typewriter.textContent = currentTitle.substring(0, charIndex);
             if (!isDeleting && charIndex < currentTitle.length) { charIndex += 1; setTimeout(type, 85); return; }
@@ -310,10 +327,18 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePageProgress();
     if (navBar) navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
 
-    if (typeof Lenis !== 'undefined') {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof AOS !== 'undefined' && finePointer && !reducedMotion && window.innerWidth > 768) {
+        AOS.init({ once: true, offset: 50, disable: 'mobile' });
+    }
+    if (typeof Lenis !== 'undefined' && finePointer && !reducedMotion) {
         const lenis = new Lenis({ duration: 0.7, smoothWheel: true, smoothTouch: false });
         window.lenis = lenis;
-        (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+        (function raf(time) {
+            if (!document.hidden) lenis.raf(time);
+            requestAnimationFrame(raf);
+        })(performance.now());
     }
 
     // Land on the section named in the URL (shared links), else Home.
