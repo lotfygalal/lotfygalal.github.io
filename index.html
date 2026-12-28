@@ -49,8 +49,8 @@
                 <span class="logo-text">Port<span style="color: var(--accent);">folio</span><span
                         class="logo-dot"></span></span>
             </div>
-            <button class="mobile-menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
-            <ul class="nav-menu">
+            <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+            <ul class="nav-menu" id="navMenu">
                 <li class="nav-item"><a href="#home" class="nav-link active" data-section="home">Home</a></li>
                 <li class="nav-item"><a href="#about" class="nav-link" data-section="about">About</a></li>
                 <li class="nav-item"><a href="#skills" class="nav-link" data-section="skills">Expertise</a></li>
@@ -59,7 +59,7 @@
                 <li class="nav-item"><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
             <a href="https://drive.google.com/file/d/1otIokbhaBYKkL9IC7XXwsKgXqeWinc9G/view?usp=sharing" target="_blank"
-                class="nav-cv-btn"><i class="fas fa-download"></i> Get CV</a>
+                class="nav-cv-btn" rel="noopener noreferrer"><i class="fas fa-download" aria-hidden="true"></i> Get CV</a>
         </div>
     </header>
 
@@ -71,26 +71,33 @@
                     <div class="greeting">Hi, I'm </div>
                     <h1 class="name">Lotfy Galal</h1>
                     <h2 class="title" id="typewriter"></h2>
-                    <!--<p class="hero-description">
+                    <p class="hero-description">
+                        Software Testing Engineer with 3+ years of experience testing web and mobile applications.
                         I design reliable test coverage, uncover costly product risks early, and help teams ship with
                         more confidence across web, mobile, and API products.
-                    </p>-->
+                    </p>
+                    <div class="hero-availability">
+                        <span class="highlight-chip"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Egypt</span>
+                        <span class="highlight-chip"><i class="fas fa-circle-check" aria-hidden="true"></i> Available to join immediately</span>
+                        <span class="highlight-chip"><i class="fas fa-globe" aria-hidden="true"></i> Open to relocation &middot; Remote / on-site flexible</span>
+                    </div>
                     <div class="hero-highlights">
                         <span class="highlight-chip"><i class="fas fa-shield-alt"></i> High Quality</span>
                         <span class="highlight-chip"><i class="fas fa-mobile-screen-button"></i> Web + Mobile QA</span>
                         <span class="highlight-chip"><i class="fas fa-bolt"></i> Fast defect reporting</span>
                     </div>
                     <div class="social-links-home">
-                        <a href="mailto:lotfy.galal2@gmail.com" class="social-link-home"><i
+                        <a href="mailto:lotfy.galal2@gmail.com" class="social-link-home" aria-label="Email Lotfy Galal"><i aria-hidden="true"
                                 class="fas fa-envelope"></i></a>
-                        <a href="https://github.com/lotfygalal" class="social-link-home" target="_blank"><i
+                        <a href="https://github.com/lotfygalal" class="social-link-home" target="_blank" rel="noopener noreferrer" aria-label="Lotfy Galal on GitHub"><i aria-hidden="true"
                                 class="fab fa-github"></i></a>
                         <a href="https://www.linkedin.com/in/lotfy-galal-b8136015a/" class="social-link-home"
-                            target="_blank"><i class="fab fa-linkedin"></i></a>
+                            target="_blank" rel="noopener noreferrer" aria-label="Lotfy Galal on LinkedIn"><i aria-hidden="true" class="fab fa-linkedin"></i></a>
                     </div>
                     <div class="cta-buttons">
-                        <a href="#projects" class="btn btn-primary btn-glow"><i class="fas fa-rocket"></i> Explore
+                        <a href="#projects" class="btn btn-primary btn-glow"><i class="fas fa-rocket" aria-hidden="true"></i> Explore
                             Work</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope" aria-hidden="true"></i> Contact Me</a>
                     </div>
                 </div>
                 <div class="home-image-container" data-aos="zoom-in" data-aos-duration="1000">
@@ -180,15 +187,15 @@
                 </div>
                 <div class="home-proof-item">
                     <strong><i class="fas fa-check-circle" style="color: var(--accent-2);"></i></strong>
-                    <span>Providing Enhancements</span>
+                    <span>Quality Improvements</span>
                 </div>
                 <div class="home-proof-item">
                     <strong><i class="fas fa-check-circle" style="color: var(--accent-2);"></i></strong>
-                    <span>Multi-Testing Methodologies</span>
+                    <span>Manual &amp; Automation Testing</span>
                 </div>
                 <div class="home-proof-item">
                     <strong><i class="fas fa-check-circle" style="color: var(--accent-2);"></i></strong>
-                    <span>Multi-tool proficiency</span>
+                    <span>Broad Tool Proficiency</span>
                 </div>
             </div>
         </section>
@@ -198,6 +205,7 @@
             <div class="about-content">
                 <div class="section-header">
 
+                    <h2 class="section-title">About</h2>
                     <div class="title-underline"></div>
                 </div>
                 <!--
@@ -229,16 +237,16 @@
                     </div>
                 </div>-->
                 <div class="about-text glass-card">
-                    <p>Software Testing Engineer with 3 years of experience in testing web and mobile applications
-                        (Android & iOS), supported
-                        by an academic background in software development. Possess around 1 year of practical experience
+                    <p>Software Testing Engineer with 3+ years of experience in testing web and mobile applications
+                        (Android &amp; iOS), supported
+                        by an academic background in software development. I have around 1 year of practical experience
                         in test automation
-                        using Selenium with Maven, following the design pattern. Strong expertise in manual E2E testing.
-                        Hands on experience in
+                        using Selenium with Maven, following the Page Object Model (POM) design pattern. Strong expertise in manual E2E testing.
+                        Hands-on experience in
                         API testing using Postman, performance testing using JMeter, and defect management across tools
-                        such as Jira, Azure,
-                        Slack, Asana, and Click Up. Worked in Agile environments across electronic commerce, gaming, and
-                        Fin-Tech domains.</p>
+                        such as Jira, Azure DevOps,
+                        Slack, Asana, and ClickUp. Worked in Agile environments across e-commerce, gaming, and
+                        FinTech domains.</p>
                 </div>
 
                 <div class="resume-grid" style="margin-top: 5rem;">
@@ -252,11 +260,10 @@
                                 <div class="timeline-content glass-card border-accent">
                                     <div class="timeline-date"><i class="fas fa-calendar-alt"></i> Dec 2022 - Apr 2023
                                     </div>
-                                    <h4 class="timeline-title">Automotive Embedded Sys. Scholarship</h4>
+                                    <h4 class="timeline-title">Automotive Embedded Systems Scholarship</h4>
                                     <div class="timeline-subtitle">National Telecommunication Institute (NTI)</div>
                                     <p class="timeline-desc">
-                                        Graduation project: ADAS with V2C Communication, Grade: (Excellent A) and Score:
-                                        88%.
+                                        Graduation project: ADAS with V2C Communication. Grade: Excellent (A), Score: 88%.
                                     </p>
                                 </div>
                             </div>
@@ -269,8 +276,7 @@
                                     <h4 class="timeline-title">Bachelor’s Degree in Mechatronics Engineering</h4>
                                     <div class="timeline-subtitle">Higher Technological Institute (HTI)</div>
                                     <p class="timeline-desc">
-                                        Graduation project: Full CNC Router Machine, Grade: (Excellent A), and GPA: 2.9
-                                        (Very Good).
+                                        Graduation project: Full CNC Router Machine. Grade: Excellent (A), GPA: 2.9 (Very Good).
                                     </p>
                                 </div>
                             </div>
@@ -283,33 +289,36 @@
                         <div class="timeline">
                             <div class="timeline-item" data-aos="fade-up">
                                 <div class="timeline-dot"></div>
-                                <div class="timeline-content glass-card border-accent-2">
+                                <div class="timeline-content glass-card border-accent-2 exp-card" data-exp="bugzy" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Bugzy experience details">
                                     <div class="timeline-date"><i class="fas fa-calendar-alt"></i>  
                                     </div>
                                     <h4 class="timeline-title">QA &amp; Automation Testing Engineer (Part Time - Remote)
                                     </h4>
                                     <div class="timeline-subtitle">Bugzy</div>
                                     <div class="timeline-location">Saudi Arabia</div>
+                                    <div class="exp-hint">Click for details <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                                 </div>
                             </div>
                             <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
                                 <div class="timeline-dot"></div>
-                                <div class="timeline-content glass-card border-accent-2">
+                                <div class="timeline-content glass-card border-accent-2 exp-card" data-exp="pemo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Pemo experience details">
                                     <div class="timeline-date"><i class="fas fa-calendar-alt"></i>  
                                     </div>
                                     <h4 class="timeline-title">QA Engineer (Remote)</h4>
                                     <div class="timeline-subtitle">Pemo</div>
                                     <div class="timeline-location">UAE</div>
+                                    <div class="exp-hint">Click for details <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                                 </div>
                             </div>
                             <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
                                 <div class="timeline-dot"></div>
-                                <div class="timeline-content glass-card border-accent-2">
+                                <div class="timeline-content glass-card border-accent-2 exp-card" data-exp="schaduf" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Schaduf experience details">
                                     <div class="timeline-date"><i class="fas fa-calendar-alt"></i>  
                                     </div>
                                     <h4 class="timeline-title">Embedded Software Engineer (On-site)</h4>
                                     <div class="timeline-subtitle">Schaduf</div>
                                     <div class="timeline-location">Maadi, Egypt</div>
+                                    <div class="exp-hint">Click for details <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                                 </div>
                             </div>
                         </div>
@@ -323,6 +332,7 @@
             <div class="section-bg-element bg-element-2"></div>
             <div class="skills-content">
                 <div class="section-header">
+                    <h2 class="section-title">Expertise</h2>
                     <div class="title-underline"></div>
                 </div>
                 <div class="skills-category-container">
@@ -354,9 +364,6 @@
                         <div class="category-tags">
                             <span class="skill-tag"><img src="assets/java.png" class="skill-tag-icon" alt="Java"> Java
                                 (OOP)</span>
-                            <span class="skill-tag"><img src="assets/c.svg" class="skill-tag-icon" alt="C"> C</span>
-                            <span class="skill-tag"><img src="assets/embeddedc-original.svg" class="skill-tag-icon"
-                                    alt="Embedded C"> Embedded C</span>
                             <span class="skill-tag"><img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg"
                                     class="skill-tag-icon" alt="SQL"> SQL</span>
@@ -384,9 +391,7 @@
                                 Scrum</span>
                             <span class="skill-tag"><img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg"
-                                    class="skill-tag-icon" alt="Azure"> Azure</span>
-                            <span class="skill-tag"><img src="assets/microsoft.png" class="skill-tag-icon"
-                                    alt="Microsoft"> Microsoft tools</span>
+                                    class="skill-tag-icon" alt="Azure DevOps"> Azure DevOps</span>
                             <span class="skill-tag"><img
                                     src="https://images.seeklogo.com/logo-png/32/2/asana-logo-png_seeklogo-326138.png"
                                     class="skill-tag-icon" alt="Asana"> Asana</span>
@@ -418,26 +423,10 @@
                                 JMeter</span>
                             <span class="skill-tag"><img src="assets/git-original.svg" class="skill-tag-icon" alt="Git">
                                 Git</span>
-                            <span class="skill-tag"><img src="assets/Proteus Logo.png" class="skill-tag-icon"
-                                    alt="Proteus"> Proteus</span>
-                            <span class="skill-tag"><img src="assets/Microchip.png" class="skill-tag-icon"
-                                    alt="Microchip"> Microchip Studio</span>
                             <span class="skill-tag"><img src="assets/vscode-original.svg" class="skill-tag-icon"
                                     alt="VS Code"> VS Code</span>
-                        </div>
-                    </div>
-
-                    <div class="skills-category" data-aos="fade-up" data-aos-delay="400">
-                        <h3 class="category-title"><i class="fas fa-pencil-ruler"></i> Editor Tools</h3>
-                        <div class="category-tags">
                             <span class="skill-tag"><img src="assets/figma-original.svg" class="skill-tag-icon"
                                     alt="Figma"> Figma</span>
-                            <span class="skill-tag"><img src="assets/canva-original.svg" class="skill-tag-icon"
-                                    alt="Canva"> Canva</span>
-                            <span class="skill-tag"><img src="assets/photoshop-plain.svg" class="skill-tag-icon"
-                                    alt="Photoshop"> Adobe Photoshop</span>
-                            <span class="skill-tag"><img src="assets/illustrator-plain.svg" class="skill-tag-icon"
-                                    alt="Illustrator"> Illustrator</span>
                         </div>
                     </div>
 
@@ -474,14 +463,15 @@
             <div class="projects-content">
                 <div class="section-header">
 
+                    <h2 class="section-title">Projects</h2>
                     <div class="title-underline"></div>
                 </div>
                 <div class="projects-grid">
                     <div class="project-card" data-project-id="6" data-aos="fade-up" data-aos-delay="50">
-                        <img src="assets/bugzymain.png" alt="Prototype Project" class="project-image"
+                        <img src="assets/bugzymain.png" alt="Bugzy bug tracking platform" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery"
                             style="object-fit: contain; background: #fff; padding: 2rem;">
                         <div class="project-content">
-                            <h3 class="project-title">Bugzy | Bug Tracking Platform.</h3>
+                            <h3 class="project-title">Bugzy | Bug Tracking Platform</h3>
                             <p class="project-description">
                                 Transformed the basic tool into a complete bug tracking and test management
                                 platform, executing E2E testing across DEV, UAT, Beta, and Prod environments while using
@@ -500,51 +490,53 @@
                                 <span class="tech-tag">Epic</span>
                                 <span class="tech-tag">Story</span>
                                 <span class="tech-tag">Test Plan</span>
-                                <span class="tech-tag">smoke</span>
+                                <span class="tech-tag">Smoke</span>
                                 <span class="tech-tag">Regression</span>
                                 <span class="tech-tag">AI-Automation</span>
                                 <span class="tech-tag">Antigravity</span>
                                 <span class="tech-tag">Comet</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
+                                <a href="#" class="project-link open-modal" data-title="Bugzy | Bug Tracking Platform"
                                     data-images="assets/bugzyC.png,assets/bugzysprintsC.png,assets/bugzychartC.png,assets/bugzyvalidationC.png,assets/bugzydefect reportC.png,assets/gazara-6.png,assets/api 3.png,assets/bugzystory.gif"><i
                                         class="fas fa-eye"></i> See My Work</a>
+                                <a href="https://github.com/lotfygalal/Bugzy.io---BugTrackingWebsite-E2E-Testing-" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="project-card" data-project-id="1" data-aos="fade-up">
-                        <img src="assets/Nethar app.png" alt="Nethar Mobile App Testing" class="project-image">
+                        <img src="assets/Nethar app.png" alt="Nethar Mobile App Testing" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery">
                         <div class="project-content">
                             <h3 class="project-title">Nethar Audiobook App Testing</h3>
                             <p class="project-description">
                                 Manual testing for a real production mobile application published on Google Play and App
-                                Store. Reported 60+ critical, high, and medium severity bug reports across Android and
+                                Store. Reported 60+ bugs of critical, high, and medium severity across Android and
                                 iOS platforms.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">E2E</span>
                                 <span class="tech-tag">Android</span>
-                                <span class="tech-tag">IOS</span>
+                                <span class="tech-tag">iOS</span>
                                 <span class="tech-tag">PROD</span>
                                 <span class="tech-tag">Agile</span>
                                 <span class="tech-tag">Jira</span>
                                 <span class="tech-tag">Test Cases</span>
                                 <span class="tech-tag">Test Plan</span>
                                 <span class="tech-tag">Bug Report</span>
-                                <span class="tech-tag">smoke</span>
+                                <span class="tech-tag">Smoke</span>
                                 <span class="tech-tag">Regression</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
+                                <a href="#" class="project-link open-modal" data-title="Nethar Audiobook App Testing"
                                     data-images="assets/Nethar 1.png,assets/Nethar 2.png,assets/Nethar 3.png,assets/Nethar 4.png"><i
                                         class="fas fa-eye"></i> See My Work</a>
+                                <a href="https://github.com/lotfygalal/Nethar---Android-iOS---DefectReport.Regression-testing" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
                     <div class="project-card" data-project-id="2" data-aos="fade-up" data-aos-delay="100">
-                        <img src="assets/Gazara.png" alt="Gazra Web & Mobile Testing" class="project-image">
+                        <img src="assets/Gazara.png" alt="Gazara web and mobile testing" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery">
                         <div class="project-content">
                             <h3 class="project-title">Gazara | E-commerce Platform</h3>
                             <p class="project-description">
@@ -556,7 +548,7 @@
                                 <span class="tech-tag">E2E</span>
                                 <span class="tech-tag">Web</span>
                                 <span class="tech-tag">Android</span>
-                                <span class="tech-tag">IOS</span>
+                                <span class="tech-tag">iOS</span>
                                 <span class="tech-tag">Admin Panel</span>
                                 <span class="tech-tag">Agile</span>
                                 <span class="tech-tag">Jira</span>
@@ -570,16 +562,17 @@
                                 <span class="tech-tag">Bug Report</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
+                                <a href="#" class="project-link open-modal" data-title="Gazara | E-commerce Platform"
                                     data-images="assets/gazara-6.png,assets/gazara-1.png,assets/gazara-2.png,assets/gazara-3.png,assets/gazara-4.png,assets/gazara-5.png"><i
                                         class="fas fa-eye"></i> See My Work</a>
+                                <a href="https://github.com/lotfygalal/Gazara---Full-Manual-Project---Agile-sprints-on-Jira" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
                     <div class="project-card" data-project-id="3" data-aos="fade-up" data-aos-delay="200">
-                        <img src="assets/API.png" alt="API Testing - Swagger Pet Store" class="project-image">
+                        <img src="assets/API.png" alt="API testing with Swagger Petstore" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery">
                         <div class="project-content">
-                            <h3 class="project-title">API Testing - Swagger Pet Store</h3>
+                            <h3 class="project-title">API Testing - Swagger Petstore</h3>
                             <p class="project-description">
                                 API testing using Postman, focusing on CRUD operations. Validated request and response
                                 structures, HTTP codes, and error handling based on Swagger.
@@ -593,15 +586,16 @@
                                 <span class="tech-tag">Java</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
+                                <a href="#" class="project-link open-modal" data-title="API Testing - Swagger Petstore"
                                     data-images="assets/api 3.png,assets/api 1.png,assets/api 2.png"><i
                                         class="fas fa-eye"></i> See My
                                     Work</a>
+                                <a href="https://github.com/lotfygalal/API--SwaggerPostman" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
                     <div class="project-card" data-project-id="4" data-aos="fade-up" data-aos-delay="300">
-                        <img src="assets/epic game.jpg" alt="Epic Games Platform Testing" class="project-image">
+                        <img src="assets/epic game.jpg" alt="Epic Games Platform Testing" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery">
                         <div class="project-content">
                             <h3 class="project-title">Epic Games Platform Testing</h3>
                             <p class="project-description">
@@ -617,14 +611,15 @@
                                 <span class="tech-tag">User Flow</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
+                                <a href="#" class="project-link open-modal" data-title="Epic Games Platform Testing"
                                     data-images="assets/epic 1.png,assets/epic 2.png,assets/epic 3.png,assets/epic 4.png,assets/epic 5.png,assets/epic 6.png"><i
                                         class="fas fa-eye"></i> See My Work</a>
+                                <a href="https://github.com/lotfygalal/Epic_Games-E2E_Test_Scenarios" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
                     <div class="project-card" data-project-id="5" data-aos="fade-up" data-aos-delay="400">
-                        <img src="assets/HR managment sy.jpg" alt="HR Management System Testing" class="project-image">
+                        <img src="assets/HR managment sy.jpg" alt="HR Management System Testing" class="project-image" tabindex="0" role="button" aria-label="Open project gallery" title="Open gallery">
                         <div class="project-content">
                             <h3 class="project-title">HR Management System Testing</h3>
                             <p class="project-description">
@@ -642,9 +637,10 @@
                                 <span class="tech-tag">Role-based Testing</span>
                             </div>
                             <div class="project-links">
-                                <a href="#" class="project-link open-modal"
-                                    data-images="assets/HR 1.png,assets/HR 2.png,assets/HR 3.png,assets/HR 4.png"><i
+                                <a href="#" class="project-link open-modal" data-title="HR Management System Testing"
+                                    data-images="assets/hr-dashboard-blurred.svg,assets/HR 2.png,assets/HR 3.png,assets/HR 4.png"><i
                                         class="fas fa-eye"></i> See My Work</a>
+                                <a href="https://github.com/lotfygalal/HRM-FigmaProject" class="project-link project-github-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </div>
@@ -657,72 +653,49 @@
             <div class="services-content">
                 <div class="section-header">
 
+                    <h2 class="section-title">Services</h2>
                     <div class="title-underline"></div>
                 </div>
                 <div class="services-grid">
-                    <div class="service-card" data-aos="zoom-in">
-                        <div class="service-icon"><i class="fas fa-flask"></i></div>
+                    <div class="service-card" data-aos="zoom-in" data-aos-delay="0">
+                        <div class="service-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
                         <div class="service-name">Manual Testing</div>
+                        <p class="service-desc">End-to-end functional testing of web and mobile features, from test planning to release sign-off.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="service-icon"><i class="fas fa-robot"></i></div>
+                        <div class="service-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
                         <div class="service-name">Automation Testing</div>
+                        <p class="service-desc">Selenium with Java, Maven, and TestNG using the Page Object Model for stable regression suites.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="service-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
                         <div class="service-name">Mobile App Testing</div>
+                        <p class="service-desc">Android and iOS testing across devices, including smoke, regression, and exploratory testing.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
-                        <div class="service-icon"><i class="fas fa-globe"></i></div>
+                        <div class="service-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
                         <div class="service-name">Web Testing</div>
+                        <p class="service-desc">Cross-browser functional, UI/UX, and usability testing for web applications and admin panels.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
-                        <div class="service-icon"><i class="fas fa-database"></i></div>
-                        <div class="service-name">Database Testing</div>
+                        <div class="service-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+                        <div class="service-name">API Testing</div>
+                        <p class="service-desc">Postman-based API validation of status codes, response bodies, headers, and business rules.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="500">
-                        <div class="service-icon"><i class="fas fa-network-wired"></i></div>
-                        <div class="service-name">API Testing</div>
+                        <div class="service-icon"><i class="fas fa-tachometer-alt" aria-hidden="true"></i></div>
+                        <div class="service-name">Performance Testing</div>
+                        <p class="service-desc">JMeter load and performance checks to find bottlenecks before users do.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="600">
-                        <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
-                        <div class="service-name">Performance Testing</div>
+                        <div class="service-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                        <div class="service-name">Database Testing</div>
+                        <p class="service-desc">SQL validation of data integrity between the UI, APIs, and the database.</p>
                     </div>
                     <div class="service-card" data-aos="zoom-in" data-aos-delay="700">
-                        <div class="service-icon"><i class="fas fa-history"></i></div>
-                        <div class="service-name">Regression Testing</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="800">
-                        <div class="service-icon"><i class="fas fa-search-location"></i></div>
-                        <div class="service-name">Exploratory Testing</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="900">
-                        <div class="service-icon"><i class="fas fa-fire-extinguisher"></i></div>
-                        <div class="service-name">Smoke Testing</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1000">
-                        <div class="service-icon"><i class="fas fa-bug"></i></div>
-                        <div class="service-name">Bug Reporting</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1100">
-                        <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
-                        <div class="service-name">Test Cases Design</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1200">
-                        <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
-                        <div class="service-name">Test Scenarios Design</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1300">
-                        <div class="service-icon"><i class="fas fa-user-edit"></i></div>
-                        <div class="service-name">User Story Creation</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1300">
-                        <div class="service-icon"><i class="fas fa-user-edit"></i></div>
-                        <div class="service-name">Epics Creation</div>
-                    </div>
-                    <div class="service-card" data-aos="zoom-in" data-aos-delay="1400">
-                        <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
-                        <div class="service-name">Improvements Suggestion</div>
+                        <div class="service-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+                        <div class="service-name">Test Design & Reporting</div>
+                        <p class="service-desc">Test case and scenario design, user stories and epics, clear bug reports, and improvement suggestions.</p>
                     </div>
                 </div>
             </div>
@@ -749,17 +722,17 @@
                             </div>
                         </div>
                         <div class="social-links-home">
-                            <a href="mailto:lotfy.galal2@gmail.com" class="social-link-home"><i
+                            <a href="mailto:lotfy.galal2@gmail.com" class="social-link-home" aria-label="Email Lotfy Galal"><i aria-hidden="true"
                                     class="fas fa-envelope"></i></a>
-                            <a href="https://github.com/lotfygalal" class="social-link-home" target="_blank"><i
+                            <a href="https://github.com/lotfygalal" class="social-link-home" target="_blank" rel="noopener noreferrer" aria-label="Lotfy Galal on GitHub"><i aria-hidden="true"
                                     class="fab fa-github"></i></a>
                             <a href="https://www.linkedin.com/in/lotfy-galal-b8136015a/" class="social-link-home"
-                                target="_blank"><i class="fab fa-linkedin"></i></a>
+                                target="_blank" rel="noopener noreferrer" aria-label="Lotfy Galal on LinkedIn"><i aria-hidden="true" class="fab fa-linkedin"></i></a>
                         </div>
                     </div>
                     <div class="contact-right">
                         <div class="contact-image-wrapper">
-                            <img src="assets/Sucess together.jpg" alt="Contact Us" class="contact-image">
+                            <img src="assets/Sucess together.jpg" alt="Lotfy Galal collaborating with a team" class="contact-image">
                             <div class="image-glow"></div>
                         </div>
                     </div>
@@ -768,17 +741,30 @@
         </section>
     </div>
 
-    <div class="modal" id="projectModal">
-        <div class="modal-content" data-aos="zoom-in">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
-            <div class="modal-image-container">
-                <img src="" alt="Project Preview" class="modal-image" id="modalImage">
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalCaption" hidden>
+        <div class="modal-content">
+            <div class="modal-topbar">
+                <div class="modal-caption" id="modalCaption"></div>
+                <div class="modal-counter" id="modalCounter" aria-live="polite"></div>
+                <button class="modal-tool" id="zoomImage" aria-label="Zoom image" aria-pressed="false"><i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+                <button class="modal-close" aria-label="Close gallery"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
-
+            <div class="modal-image-container" id="modalImageContainer">
+                <img src="" alt="" class="modal-image" id="modalImage">
+            </div>
             <div class="modal-controls">
-                <button id="prevImage">&#10094;</button>
-                <button id="nextImage">&#10095;</button>
+                <button id="prevImage" aria-label="Previous image">&#10094;</button>
+                <button id="nextImage" aria-label="Next image">&#10095;</button>
             </div>
+        </div>
+    </div>
+
+    <div class="exp-modal" id="expModal" role="dialog" aria-modal="true" aria-labelledby="expModalTitle" hidden>
+        <div class="exp-modal-card">
+            <button class="exp-modal-close" id="expModalClose" aria-label="Close experience details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <h3 class="exp-modal-title" id="expModalTitle"></h3>
+            <div class="exp-modal-subtitle" id="expModalSubtitle"></div>
+            <ul class="exp-modal-list" id="expModalList"></ul>
         </div>
     </div>
 

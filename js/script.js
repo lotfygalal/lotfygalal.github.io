@@ -3,315 +3,324 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobileToggle');
     const navMenu = document.querySelector('.nav-menu');
     const navBar = document.querySelector('.top-nav');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('.section');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = Array.from(document.querySelectorAll('.section'));
     const typewriter = document.getElementById('typewriter');
-    const sectionTriggers = document.querySelectorAll('[data-go-section]');
     const modal = document.getElementById('projectModal');
     const modalImage = document.getElementById('modalImage');
-    const modalClose = document.querySelector('.modal-close');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalCounter = document.getElementById('modalCounter');
+    const modalClose = modal ? modal.querySelector('.modal-close') : null;
     const prevBtn = document.getElementById('prevImage');
     const nextBtn = document.getElementById('nextImage');
+    const zoomBtn = document.getElementById('zoomImage');
     const profileImage = document.getElementById('profileImage');
-    const animatedOrbs = document.querySelectorAll('.site-orb');
-    const sectionOrder = Array.from(sections).map((section) => section.id);
+    const HEADER_OFFSET = 96;
 
     let currentImages = [];
     let currentIndex = 0;
-    let sectionScrollLocked = false;
-    let touchStartY = null;
-    let wheelIntent = 0;
-    let lastWheelDirection = 0;
-    let lastScrollTop = 0;
-    let suppressScrollNavigationUntil = 0;
+    let currentTitle = '';
+    let lastFocused = null;
+    let programmaticScrollUntil = 0;
 
-    if (typeof VanillaTilt !== 'undefined') {
+    if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
         VanillaTilt.init(document.querySelectorAll('.glass-card, .project-card'), {
-            max: 8,
-            speed: 350,
-            glare: true,
-            'max-glare': 0.12,
-            scale: 1.01
+            max: 8, speed: 350, glare: true, 'max-glare': 0.12, scale: 1.01
         });
     }
 
     function updatePageProgress() {
         if (!pageProgress) return;
-        const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const width = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const width = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
         pageProgress.style.width = `${Math.min(width, 100)}%`;
     }
 
-    function updateNavState() {
-        if (!navBar) return;
-        navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
+    function setActiveSection(id) {
+        sections.forEach((sec) => sec.classList.toggle('active', sec.id === id));
+        navLinks.forEach((link) => {
+            const isActive = link.getAttribute('data-section') === id;
+            link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
     }
 
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.id;
-                
-                // Add active class to section for CSS animations to trigger
-                document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-                entry.target.classList.add('active');
+    // Deterministic scroll-spy: exactly one active section = last section
+    // whose top has passed the header line (or the last at page bottom).
+    function updateScrollSpy() {
+        if (!sections.length) return;
+        const line = window.scrollY + HEADER_OFFSET + 8;
+        let current = sections[0];
+        sections.forEach((sec) => { if (sec.offsetTop <= line) current = sec; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = sections[sections.length - 1];
+        }
+        setActiveSection(current.id);
+        if (Date.now() > programmaticScrollUntil && window.location.hash !== `#${current.id}`) {
+            history.replaceState(null, '', `#${current.id}`);
+        }
+    }
 
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('data-section') === id);
-                });
-            }
-        });
-    }, { threshold: 0.45 });
+    function scrollToSection(id, push) {
+        const targetEl = document.getElementById(id);
+        if (!targetEl) return;
+        programmaticScrollUntil = Date.now() + 900;
+        setActiveSection(id);
+        if (push && window.location.hash !== `#${id}`) {
+            history.pushState(null, '', `#${id}`);
+        }
+        if (id === 'home') {
+            if (window.lenis) window.lenis.scrollTo(0, { duration: 0.7 });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (window.lenis) {
+            window.lenis.scrollTo(targetEl, { offset: -HEADER_OFFSET, duration: 0.7 });
+        } else {
+            window.scrollTo({ top: Math.max(0, targetEl.offsetTop - HEADER_OFFSET), behavior: 'smooth' });
+        }
+        window.setTimeout(updateScrollSpy, 950);
+    }
 
-    sections.forEach(sec => sectionObserver.observe(sec));
+    function closeMobileMenu() {
+        if (navMenu) navMenu.classList.remove('open');
+        if (mobileToggle) {
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+            const icon = mobileToggle.querySelector('i');
+            if (icon) icon.className = 'fas fa-bars';
+        }
+    }
 
     if (mobileToggle && navMenu) {
         mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
+            const open = navMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(open));
+            mobileToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
             const icon = mobileToggle.querySelector('i');
-            icon.className = navMenu.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+            if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
         });
     }
 
-    navLinks.forEach((link) => {
+    // All in-page anchors: nav, hero CTAs, orbiting skill icons.
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        const id = link.getAttribute('data-section') || link.getAttribute('data-go-section') ||
+            (link.getAttribute('href') || '').slice(1);
+        if (!id || !document.getElementById(id)) return;
         link.addEventListener('click', (event) => {
             event.preventDefault();
-            const targetSection = link.getAttribute('data-section');
-            const targetEl = document.getElementById(targetSection);
-            if(targetEl) {
-                if (window.lenis) {
-                    window.lenis.scrollTo(targetEl, { offset: 0, duration: 0.7 });
-                } else {
-                    targetEl.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-
-            if (navMenu && navMenu.classList.contains('open')) {
-                navMenu.classList.remove('open');
-                if (mobileToggle) {
-                    mobileToggle.querySelector('i').className = 'fas fa-bars';
-                }
-            }
+            closeMobileMenu();
+            scrollToSection(id, true);
         });
     });
 
-    sectionTriggers.forEach((trigger) => {
-        trigger.addEventListener('click', (event) => {
-            event.preventDefault();
-            const targetSection = trigger.getAttribute('data-go-section');
-            const targetEl = document.getElementById(targetSection);
-            if(targetEl) {
-                if (window.lenis) {
-                    window.lenis.scrollTo(targetEl, { offset: 0, duration: 0.7 });
-                } else {
-                    targetEl.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-        });
-    });
-
-    document.addEventListener('click', (event) => {
-        const projectLink = event.target.closest('a[href="#projects"]');
-        if (projectLink && !projectLink.classList.contains('nav-link')) {
-            event.preventDefault();
-            const targetEl = document.getElementById('projects');
-            if(targetEl) {
-                if (window.lenis) {
-                    window.lenis.scrollTo(targetEl, { offset: 0, duration: 0.7 });
-                } else {
-                    targetEl.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-        }
+    // Back / forward retraces sections.
+    window.addEventListener('popstate', () => {
+        const id = window.location.hash.slice(1);
+        if (id && document.getElementById(id)) scrollToSection(id, false);
+        else scrollToSection('home', false);
     });
 
     window.addEventListener('scroll', () => {
         updatePageProgress();
-        updateNavState();
+        if (navBar) navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
+        updateScrollSpy();
     }, { passive: true });
+    window.addEventListener('resize', updateScrollSpy);
 
     if (typewriter) {
-        const titles = [
-            'QA Testing Engineer',
-            'Mechatronics Engineer',
-            'Automation Testing Engineer',
-            'Web, Mobile, and API Specialist'
-        ];
-        let titleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function type() {
+        const titles = ['QA Testing Engineer', 'Automation Testing Engineer', 'Web, Mobile, and API Specialist'];
+        let titleIndex = 0, charIndex = 0, isDeleting = false;
+        (function type() {
             const currentTitle = titles[titleIndex];
             typewriter.textContent = currentTitle.substring(0, charIndex);
-
-            if (!isDeleting && charIndex < currentTitle.length) {
-                charIndex += 1;
-                setTimeout(type, 85);
-                return;
-            }
-
-            if (!isDeleting && charIndex === currentTitle.length) {
-                isDeleting = true;
-                setTimeout(type, 1800);
-                return;
-            }
-
-            if (isDeleting && charIndex > 0) {
-                charIndex -= 1;
-                setTimeout(type, 40);
-                return;
-            }
-
-            isDeleting = false;
-            titleIndex = (titleIndex + 1) % titles.length;
-            setTimeout(type, 350);
-        }
-
-        setTimeout(type, 700);
+            if (!isDeleting && charIndex < currentTitle.length) { charIndex += 1; setTimeout(type, 85); return; }
+            if (!isDeleting && charIndex === currentTitle.length) { isDeleting = true; setTimeout(type, 1800); return; }
+            if (isDeleting && charIndex > 0) { charIndex -= 1; setTimeout(type, 40); return; }
+            isDeleting = false; titleIndex = (titleIndex + 1) % titles.length; setTimeout(type, 350);
+        })();
     }
 
-    const counters = document.querySelectorAll('.stat-number');
-    const values = [200, 150, 80, 110, 25];
-
-    counters.forEach((counter, index) => {
-        counter.dataset.target = values[index];
-        counter.dataset.counted = 'false';
-    });
-
-    function animateCounter(element, target) {
-        let count = 0;
-        const step = Math.max(1, Math.ceil(target / 38));
-        const interval = setInterval(() => {
-            count += step;
-            if (count >= target) {
-                element.textContent = `${target}+`;
-                element.dataset.counted = 'true';
-                clearInterval(interval);
-                return;
-            }
-            element.textContent = `${count}+`;
-        }, 28);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const element = entry.target;
-            if (element.dataset.counted === 'false') {
-                animateCounter(element, Number(element.dataset.target));
-            }
-        });
-    }, { threshold: 0.45 });
-
-    counters.forEach((counter) => observer.observe(counter));
-
-    document.querySelectorAll('.open-modal').forEach((link) => {
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
-            currentImages = link.getAttribute('data-images').split(',');
-            currentIndex = 0;
-            modalImage.src = currentImages[currentIndex];
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        });
-    });
-
-    function updateModalImage(step) {
+    /* ---------- Project lightbox ---------- */
+    function renderModalImage() {
         if (!currentImages.length) return;
-        currentIndex = (currentIndex + step + currentImages.length) % currentImages.length;
         modalImage.src = currentImages[currentIndex];
+        modalImage.alt = `${currentTitle} screenshot ${currentIndex + 1} of ${currentImages.length}`;
+        modalImage.classList.remove('zoomed');
+        if (zoomBtn) { zoomBtn.setAttribute('aria-pressed', 'false'); zoomBtn.setAttribute('aria-label', 'Zoom image'); }
+        if (modalCaption) modalCaption.textContent = currentTitle;
+        if (modalCounter) modalCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+    }
+
+    function openGallery(link) {
+        currentImages = (link.getAttribute('data-images') || '').split(',').map((s) => s.trim()).filter(Boolean);
+        if (!currentImages.length || !modal) return;
+        const card = link.closest('.project-card');
+        currentTitle = link.getAttribute('data-title') ||
+            (card && card.querySelector('.project-title') ? card.querySelector('.project-title').textContent.trim() : 'Project');
+        currentIndex = 0;
+        lastFocused = document.activeElement;
+        renderModalImage();
+        modal.hidden = false;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
     }
 
     function closeModal() {
         if (!modal) return;
         modal.classList.remove('open');
+        modal.hidden = true;
         document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
     }
 
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => updateModalImage(-1));
+    function stepModal(step) {
+        if (!currentImages.length) return;
+        currentIndex = (currentIndex + step + currentImages.length) % currentImages.length;
+        renderModalImage();
     }
 
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => updateModalImage(1));
+    document.querySelectorAll('.open-modal').forEach((link) => {
+        link.addEventListener('click', (event) => { event.preventDefault(); openGallery(link); });
+    });
+    document.querySelectorAll('.project-image').forEach((img) => {
+        const card = img.closest('.project-card');
+        const link = card ? card.querySelector('.open-modal') : null;
+        if (!link) return;
+        img.addEventListener('click', () => openGallery(link));
+        img.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGallery(link); }
+        });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => stepModal(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepModal(1));
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modal) modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    function toggleZoom() {
+        const zoomed = modalImage.classList.toggle('zoomed');
+        if (zoomBtn) {
+            zoomBtn.setAttribute('aria-pressed', String(zoomed));
+            zoomBtn.setAttribute('aria-label', zoomed ? 'Reset image zoom' : 'Zoom image');
+        }
     }
+    if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
+    if (modalImage) modalImage.addEventListener('click', toggleZoom);
 
-    if (modalClose) {
-        modalClose.addEventListener('click', closeModal);
+    /* ---------- Experience popup ---------- */
+    const EXPERIENCE = {
+        bugzy: {
+            title: 'Bugzy',
+            subtitle: 'QA & Automation Testing Engineer (Part Time - Remote) — Saudi Arabia',
+            points: [
+                'Joined Bugzy when it was a simple bug-tracking tool and tested it as it grew into a complete project-management platform.',
+                'Covered the full defect lifecycle, from reporting and tracking to fixing, retesting, and release.',
+                'Tested integrations with applications such as Asana, ClickUp, Jira, Trello, Azure DevOps, and others.',
+                'Performed performance testing and built test automation.',
+                'Used AI generation with Antigravity and AI agents to support testing work.'
+            ]
+        },
+        pemo: {
+            title: 'Pemo',
+            subtitle: 'QA Engineer (Remote) — UAE',
+            points: [
+                'Tested web and mobile features in an Agile environment.',
+                'Designed and executed test cases covering functional and regression testing.',
+                'Performed API testing and validated responses against business requirements.',
+                'Reported, tracked, and retested defects until closure.'
+            ]
+        },
+        schaduf: {
+            title: 'Schaduf',
+            subtitle: 'Embedded Software Engineer (On-site) — Maadi, Egypt',
+            points: [
+                'Started my career as an embedded systems developer before moving into software testing.',
+                'This background gave me a deeper understanding of how systems work internally, which strengthens the way I test software today.'
+            ]
+        }
+    };
+    const expModal = document.getElementById('expModal');
+    const expTitle = document.getElementById('expModalTitle');
+    const expSubtitle = document.getElementById('expModalSubtitle');
+    const expList = document.getElementById('expModalList');
+    const expClose = document.getElementById('expModalClose');
+
+    function openExp(key) {
+        const data = EXPERIENCE[key];
+        if (!data || !expModal) return;
+        expTitle.textContent = data.title;
+        expSubtitle.textContent = data.subtitle;
+        expList.innerHTML = '';
+        data.points.forEach((point) => {
+            const li = document.createElement('li');
+            li.textContent = point;
+            expList.appendChild(li);
+        });
+        lastFocused = document.activeElement;
+        expModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (expClose) expClose.focus();
     }
-
-    if (modal) {
-        modal.addEventListener('click', (event) => {
-            if (event.target === modal) {
-                closeModal();
+    function closeExp() {
+        if (!expModal) return;
+        expModal.hidden = true;
+        document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+    document.querySelectorAll('.exp-card').forEach((card) => {
+        card.addEventListener('click', () => openExp(card.getAttribute('data-exp')));
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openExp(card.getAttribute('data-exp'));
             }
         });
-    }
+    });
+    if (expClose) expClose.addEventListener('click', closeExp);
+    if (expModal) expModal.addEventListener('click', (event) => { if (event.target === expModal) closeExp(); });
 
     document.addEventListener('keydown', (event) => {
-        if (!modal || !modal.classList.contains('open')) return;
+        if (expModal && !expModal.hidden) {
+            if (event.key === 'Escape') closeExp();
+            return;
+        }
+        if (!modal || modal.hidden) return;
         if (event.key === 'Escape') closeModal();
-        if (event.key === 'ArrowLeft') updateModalImage(-1);
-        if (event.key === 'ArrowRight') updateModalImage(1);
+        if (event.key === 'ArrowLeft') stepModal(-1);
+        if (event.key === 'ArrowRight') stepModal(1);
+        if (event.key === 'Tab') {
+            const focusables = Array.from(modal.querySelectorAll('button'));
+            if (!focusables.length) return;
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
     });
 
-    if (profileImage) {
+    if (profileImage && window.matchMedia('(hover: hover)').matches) {
         profileImage.addEventListener('mousemove', (event) => {
             const rect = profileImage.getBoundingClientRect();
             const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 7;
             const rotateX = ((event.clientY - rect.top) / rect.height - 0.5) * -7;
             profileImage.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
         });
-
-        profileImage.addEventListener('mouseleave', () => {
-            profileImage.style.transform = '';
-        });
+        profileImage.addEventListener('mouseleave', () => { profileImage.style.transform = ''; });
     }
 
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.6s ease';
-
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-        document.body.classList.add('loaded');
-        
-        // Fix for the skills rotating bug on first load by forcing animation restart
-        setTimeout(() => {
-            document.querySelectorAll('.skill-orbit, .skill-badge').forEach(el => {
-                const anim = el.style.animation;
-                el.style.animation = 'none';
-                void el.offsetWidth; // Force a DOM reflow
-                el.style.animation = anim; 
-            });
-        }, 100);
-    }, 100);
-
+    document.body.classList.add('loaded');
     updatePageProgress();
-    updateNavState();
+    if (navBar) navBar.classList.toggle('nav-scrolled', window.scrollY > 20);
 
-    // Initialize Lenis smooth scroll
     if (typeof Lenis !== 'undefined') {
-        const lenis = new Lenis({
-            duration: 0.7,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 1,
-            smoothTouch: false,
-            touchMultiplier: 2,
-            infinite: false,
-        });
-
+        const lenis = new Lenis({ duration: 0.7, smoothWheel: true, smoothTouch: false });
         window.lenis = lenis;
+        (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+    }
 
-        function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
-        }
-
-        requestAnimationFrame(raf);
+    // Land on the section named in the URL (shared links), else Home.
+    const initialId = window.location.hash.slice(1);
+    if (initialId && initialId !== 'home' && document.getElementById(initialId)) {
+        window.setTimeout(() => scrollToSection(initialId, false), 60);
+    } else {
+        updateScrollSpy();
     }
 });
