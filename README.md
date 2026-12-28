@@ -43,7 +43,7 @@
 
 ## 📸 Preview
 <p align="center">
-  <img src="assets/portfolio-preview.png" alt="Portfolio Preview" width="800">
+  <img src="assets/portfolio-preview.svg" alt="Portfolio Preview" width="800">
 </p>
 
 ---
