@@ -2221,3 +2221,70 @@ body { overscroll-behavior-y: none; }
     html { scroll-behavior: auto; }
     [data-aos] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ===== 2026 mobile shake fix =====
+   Root causes: orbit ring ::before spin was never paused on mobile,
+   orbit/badge animations were only paused (not removed), floating orbs
+   stayed visible, header could wrap/clip (100vw width + left/right
+   offsets), and the typewriter title reserved only one line so wrapping
+   phrases changed its height and pushed hero content. */
+html { scrollbar-gutter: stable; }
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+    /* No motion at all in the hero on touch/small screens: static ring
+       and icons (base transforms keep them distributed), no orbs. */
+    .site-orb { display: none !important; }
+    .skill-orbit, .skill-badge, .skill-badge i, .skill-badge img,
+    .orbit-ring, .orbit-ring-lg::before, .orbit-ring-sm::before,
+    .profile-img-header, .home-image-container, .home-text > *,
+    .hero-frame-badge, .image-backdrop, .profile-scene::before {
+        animation: none !important;
+        transition: none !important;
+    }
+    .home-image-container:hover .profile-img-header { transform: none; }
+    /* Orbit ellipse (scaleY 1.4, tilted) must never widen the page */
+    #home { overflow-x: clip; }
+    .profile-scene { max-width: 88vw; }
+    .home-image-container { max-width: 100%; }
+}
+@media (max-width: 992px) {
+    /* width:100vw plus left/right offsets overflowed the viewport */
+    .top-nav { left: 12px; right: 12px; width: auto; }
+}
+@media (max-width: 768px) {
+    /* Stable header: fixed height, one row, nothing wraps or clips */
+    .top-nav {
+        top: 0; left: 0; right: 0; width: 100%;
+        height: 64px; padding: 0 12px;
+        display: flex; align-items: center;
+    }
+    .top-nav.nav-scrolled { height: 64px; padding: 0 12px; }
+    .nav-container {
+        flex-wrap: nowrap; width: 100%; height: 64px;
+        align-items: center; gap: 10px;
+    }
+    .logo-text {
+        flex: 1 1 auto; min-width: 0; white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+    }
+    .nav-cv-btn {
+        flex: 0 0 auto; margin-left: 0; white-space: nowrap;
+        height: 40px; padding: 0 14px; font-size: 1.25rem;
+    }
+    .mobile-menu-toggle { flex: 0 0 44px; width: 44px; height: 44px; }
+    .nav-menu.open {
+        position: absolute; top: 64px; left: 0; right: 0;
+        margin-top: 0; padding: 12px;
+        background: rgba(11, 22, 34, 0.97);
+    }
+    /* Typewriter: reserve two lines so wrapping never shifts layout */
+    .title {
+        line-height: 1.3;
+        min-height: calc(2 * 1.3em);
+        display: block;
+    }
+    /* No 100vw-based widths on mobile (scrollbar/URL-bar shifts) */
+    .section > *:not(.section-bg-element):not(.particles-bg) {
+        width: 100%; max-width: 100%;
+    }
+    .section { padding-inline: 12px; }
+}

@@ -143,8 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     window.addEventListener('load', cacheSectionOffsets);
 
-    if (typewriter) {
+    if (typewriter && !typewriter.dataset.started) {
+        typewriter.dataset.started = '1';
         const titles = ['QA Testing Engineer', 'Automation Testing Engineer', 'Web, Mobile, and API Specialist'];
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            typewriter.textContent = titles[0];
+        } else {
         let titleIndex = 0, charIndex = 0, isDeleting = false;
         (function type() {
             if (document.hidden) { setTimeout(type, 600); return; }
@@ -155,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isDeleting && charIndex > 0) { charIndex -= 1; setTimeout(type, 40); return; }
             isDeleting = false; titleIndex = (titleIndex + 1) % titles.length; setTimeout(type, 350);
         })();
+        }
     }
 
     /* ---------- Project lightbox ---------- */
