@@ -2122,7 +2122,9 @@ img { max-width: 100%; }
     padding: 3rem; border-radius: var(--radius-lg); border: 1px solid var(--line-strong);
     background: linear-gradient(180deg, rgba(16,32,48,0.97), rgba(10,20,30,0.97)); box-shadow: var(--shadow); }
 .exp-modal-title { font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1.2; padding-right: 5rem; }
-.exp-modal-subtitle { margin: 0.8rem 0 2rem; color: var(--accent-2); font-weight: 800; font-size: 1.6rem; }
+.exp-modal-location { margin: 0 0 2rem; color: var(--muted); font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; gap: 0.7rem; }
+.exp-modal-location i { color: var(--accent-2); }
+.exp-modal-subtitle { margin: 0.8rem 0 0.6rem; color: var(--accent-2); font-weight: 800; font-size: 1.6rem; }
 .exp-modal-list { padding-left: 2.2rem; display: grid; gap: 1.2rem; color: var(--muted); font-size: var(--fs-body); line-height: 1.75; }
 .exp-modal-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 14px;
     border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: var(--text); font-size: 1.8rem; }

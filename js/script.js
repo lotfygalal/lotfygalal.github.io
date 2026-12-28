@@ -232,7 +232,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const EXPERIENCE = {
         bugzy: {
             title: 'Bugzy',
-            subtitle: 'QA & Automation Testing Engineer (Part Time - Remote) — Saudi Arabia',
+            subtitle: 'QA & Automation Testing Engineer (Part Time - Remote)',
+            location: 'Saudi Arabia',
             points: [
                 'Joined Bugzy when it was a simple bug-tracking tool and tested it as it grew into a complete project-management platform.',
                 'Covered the full defect lifecycle, from reporting and tracking to fixing, retesting, and release.',
@@ -243,7 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         pemo: {
             title: 'Pemo',
-            subtitle: 'QA Engineer (Remote) — UAE',
+            subtitle: 'QA Engineer (Remote)',
+            location: 'UAE',
             points: [
                 'Tested web and mobile features in an Agile environment.',
                 'Designed and executed test cases covering functional and regression testing.',
@@ -253,7 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         schaduf: {
             title: 'Schaduf',
-            subtitle: 'Embedded Software Engineer (On-site) — Maadi, Egypt',
+            subtitle: 'Embedded Software Engineer (On-site)',
+            location: 'Maadi, Egypt',
             points: [
                 'Started my career as an embedded systems developer before moving into software testing.',
                 'This background gave me a deeper understanding of how systems work internally, which strengthens the way I test software today.'
@@ -263,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const expModal = document.getElementById('expModal');
     const expTitle = document.getElementById('expModalTitle');
     const expSubtitle = document.getElementById('expModalSubtitle');
+    const expLocation = document.getElementById('expModalLocation');
     const expList = document.getElementById('expModalList');
     const expClose = document.getElementById('expModalClose');
 
@@ -271,6 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!data || !expModal) return;
         expTitle.textContent = data.title;
         expSubtitle.textContent = data.subtitle;
+        if (expLocation) expLocation.innerHTML = '<i class="fas fa-map-marker-alt" aria-hidden="true"></i> ' + data.location;
         expList.innerHTML = '';
         data.points.forEach((point) => {
             const li = document.createElement('li');
